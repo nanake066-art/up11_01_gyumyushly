@@ -1,0 +1,31 @@
+QUERY PLAN 01
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=316.75..318.17 rows=566 width=22) (actual time=1.729..1.729 rows=566 loops=1)
+   Sort Key: accepted_at
+   Sort Method: quicksort  Memory: 46kB
+   Buffers: shared hit=118
+   ->  Seq Scan on "order"  (cost=0.00..290.88 rows=566 width=22) (actual time=0.012..1.431 rows=566 loops=1)
+         Filter: ((status_id = ANY ('{1,2}'::integer[])) AND (accepted_at >= '2024-04-01'::date) AND (accepted_at <= '2024-05-31'::date))
+         Rows Removed by Filter: 9497
+         Buffers: shared hit=115
+ Planning:
+   Buffers: shared hit=134
+ Planning Time: 0.444 ms
+ Execution Time: 1.834 ms
+(12 rows)
+
+QUERY PLAN 08
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=325.16..326.96 rows=722 width=14) (actual time=1.955..1.955 rows=722 loops=1)
+   Sort Key: planned_finish_at
+   Sort Method: quicksort  Memory: 164kB
+   Buffers: shared hit=118
+   ->  Seq Scan on "order"  (cost=0.00..290.88 rows=722 width=14) (actual time=0.012..1.469 rows=722 loops=1)
+         Filter: ((planned_finish_at IS NOT NULL) AND (status_id = ANY ('{1,2}'::integer[])) AND (planned_finish_at < CURRENT_DATE))
+         Rows Removed by Filter: 7904
+         Buffers: shared hit=115
+ Planning:
+   Buffers: shared hit=122
+ Planning Time: 0.428 ms
+ Execution Time: 2.273 ms
+(12 rows)
